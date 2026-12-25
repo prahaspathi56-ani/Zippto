@@ -1,0 +1,164 @@
+[
+  {
+    "question":1,
+    "metric":"Cleaned delivered orders (all 16 weeks)",
+    "answer":316981,
+    "query_or_calculation":"COUNT(*) FROM clean_delivered_all_weeks;"
+  },
+  {
+    "question":2,
+    "metric":"Net GMV by city since launch",
+    "answer":[
+      {
+        "city_clean":"Bengaluru",
+        "gmv":9734763.5999999996,
+        "refund_gmv":200278.25,
+        "net_gmv":9534485.3499999996
+      },
+      {
+        "city_clean":"Mumbai",
+        "gmv":8831451.1799999997,
+        "refund_gmv":180085.48,
+        "net_gmv":8651365.6999999993
+      },
+      {
+        "city_clean":"Hyderabad",
+        "gmv":5213333.2699999996,
+        "refund_gmv":103545.02,
+        "net_gmv":5109788.25
+      },
+      {
+        "city_clean":"Gurugram",
+        "gmv":5165022.1200000001,
+        "refund_gmv":102969.74,
+        "net_gmv":5062052.3799999999
+      }
+    ],
+    "query_or_calculation":"SELECT city, SUM(gmv) - SUM(refund_gmv) AS net_gmv FROM delivered_since_launch GROUP BY city ORDER BY net_gmv DESC;"
+  },
+  {
+    "question":3,
+    "metric":"Night order share since launch (%)",
+    "answer":16.9070296533,
+    "query_or_calculation":"100.0 * SUM(CASE WHEN hour BETWEEN 0 AND 3 THEN 1 ELSE 0 END) \/ COUNT(*)"
+  },
+  {
+    "question":4,
+    "metric":"Average GMV: night vs day",
+    "answer":[
+      {
+        "band":"Day",
+        "aov":575.0960127155
+      },
+      {
+        "band":"Night",
+        "aov":474.3593693694
+      }
+    ],
+    "query_or_calculation":"SELECT band, AVG(gmv) FROM delivered_since_launch GROUP BY band;"
+  },
+  {
+    "question":5,
+    "metric":"On-time delivery: night vs day (%)",
+    "answer":[
+      {
+        "band":"Day",
+        "ontime_pct":66.9953825092
+      },
+      {
+        "band":"Night",
+        "ontime_pct":79.6670087809
+      }
+    ],
+    "query_or_calculation":"100.0 * AVG(CASE WHEN delivered_minutes <= promised_minutes THEN 1.0 ELSE 0.0 END) GROUP BY band;"
+  },
+  {
+    "question":6,
+    "metric":"Contribution margin per order: night vs day",
+    "answer":[
+      {
+        "band":"Day",
+        "orders":43097,
+        "net_revenue":5986775.4161999999,
+        "rider_cost":1500642.0,
+        "packaging_cost":301679.0,
+        "night_store_cost":0.0,
+        "contribution_per_order":97.0938676984
+      },
+      {
+        "band":"Night",
+        "orders":8769,
+        "net_revenue":996868.5254,
+        "rider_cost":508602.0,
+        "packaging_cost":61383.0,
+        "night_store_cost":2060800.0,
+        "contribution_per_order":-186.3287118942
+      }
+    ],
+    "query_or_calculation":"(SUM(0.22*(gmv-discount)+delivery_fee-rider_cost-packaging_cost)-night_store_cost_pool)\/orders;"
+  },
+  {
+    "question":7,
+    "metric":"City with most negative night CM\/order",
+    "answer":{
+      "city_clean":"Hyderabad",
+      "contribution_per_order":-281.4159355713
+    },
+    "query_or_calculation":"SELECT city, contribution_total\/orders FROM night_city_economics ORDER BY contribution_total\/orders ASC LIMIT 1;"
+  },
+  {
+    "question":8,
+    "metric":"Night repeat rate (%)",
+    "answer":39.2662804985,
+    "query_or_calculation":"100.0 * COUNT(customers with >=2 night orders) \/ COUNT(customers with >=1 night order);"
+  },
+  {
+    "question":9,
+    "metric":"Refund rate: night vs day (%)",
+    "answer":[
+      {
+        "band":"Day",
+        "refund_rate_pct":1.9302098123
+      },
+      {
+        "band":"Night",
+        "refund_rate_pct":2.6078511261
+      }
+    ],
+    "query_or_calculation":"100.0 * SUM(refund_gmv) \/ SUM(gmv) GROUP BY band;"
+  },
+  {
+    "question":10,
+    "metric":"Duplicate order rows removed",
+    "answer":3702,
+    "query_or_calculation":"COUNT(*) - COUNT(DISTINCT order_id) on raw orders;"
+  },
+  {
+    "question":11,
+    "metric":"Raw UTC-stamped timestamp rows",
+    "answer":102224,
+    "query_or_calculation":"COUNT(*) WHERE created_at LIKE '%Z';"
+  },
+  {
+    "question":12,
+    "metric":"Night orders per assigned user and lift",
+    "answer":[
+      {
+        "experiment_group":"free_delivery",
+        "assigned_users":21098,
+        "night_orders":4688,
+        "orders_per_assigned_user":0.2222011565
+      },
+      {
+        "experiment_group":"control",
+        "assigned_users":20902,
+        "night_orders":4081,
+        "orders_per_assigned_user":0.1952444742
+      },
+      {
+        "lift_pct":13.8066300741
+      }
+    ],
+    "query_or_calculation":"night_orders_in_group \/ all_assigned_users_in_group; lift = (treatment\/control - 1)*100;"
+  }
+]

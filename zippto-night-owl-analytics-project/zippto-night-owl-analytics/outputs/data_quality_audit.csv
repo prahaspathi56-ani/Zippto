@@ -1,0 +1,7 @@
+issue,raw_rows_or_records,after_dedup_or_cleaning,final_reference_count,fix
+Duplicate order rows,340249,3702,336547,Deduplicate by order_id; prefer app copy after timestamp normalization.
+Non-canonical city labels,102359,101201,4,"Trim, lowercase, map known aliases to four canonical cities."
+UTC-stamped timestamps,102224,100367,100367,Convert Z-suffixed legacy POS timestamps UTC→IST (+05:30); naive app timestamps remain IST.
+Refund rows,10128,10005,10005,Keep as separate negative rows; deduplicate then link -R to base order_id.
+Test orders,917,900,335647,Exclude is_test=True after deduplication.
+Delivered test orders,886,870,316981,Exclude delivered test orders; retain only delivered non-test orders for core questions.

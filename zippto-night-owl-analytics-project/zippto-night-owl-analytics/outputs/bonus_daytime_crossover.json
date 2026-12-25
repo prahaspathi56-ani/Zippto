@@ -1,0 +1,14 @@
+{
+  "night_users": 5697,
+  "customers_without_night_orders": 20448,
+  "day_orders_per_night_user": 1.0452869931542916,
+  "day_orders_per_customer_without_night_orders": 1.8164123630672926,
+  "difference_night_minus_no_night": -0.771125369913001,
+  "difference_95ci": [
+    -0.8057609005357405,
+    -0.7359294187761286
+  ],
+  "night_users_with_any_day_order_pct": 56.53852905037739,
+  "customers_without_night_orders_with_any_day_order_pct": 100.0,
+  "welch_p": 0.0
+}

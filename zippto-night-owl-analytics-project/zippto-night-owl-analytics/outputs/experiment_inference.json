@@ -1,0 +1,124 @@
+{
+  "randomisation": {
+    "assigned_users": 42000,
+    "group_sizes": {
+      "control": 20902,
+      "free_delivery": 21098
+    },
+    "city_chi_square": 2.4061572696258606,
+    "city_balance_p_value": 0.4924894781041237
+  },
+  "effects": {
+    "conversion_percentage_point_difference": 0.7924648771716114,
+    "conversion_95ci_pp": [
+      0.12515256681462875,
+      1.446007840043753
+    ],
+    "conversion_welch_p": 0.01770210505102712,
+    "frequency_orders_per_user_difference": 0.02695668229473186,
+    "frequency_95ci": [
+      0.015014301581297925,
+      0.03877641906741209
+    ],
+    "frequency_welch_p": 4.211319154566987e-06,
+    "aov_difference_treatment_minus_control": -3.853965942334071,
+    "aov_95ci_cluster": [
+      -13.419367145023628,
+      5.911469180369908
+    ],
+    "cm_per_order_difference_treatment_minus_control": -27.156061963627877,
+    "cm_per_order_95ci_cluster": [
+      -34.47613389696872,
+      -21.01983812003563
+    ],
+    "cm_per_assigned_user_difference": -10.665557374024168,
+    "cm_per_assigned_user_95ci": [
+      -13.22041905332324,
+      -8.067009253799135
+    ],
+    "cm_per_assigned_user_welch_p": 2.4331596142222245e-16
+  },
+  "novelty": {
+    "weekly_lift_pct": [
+      {
+        "week": "2026-09-28/2026-10-04",
+        "lift_pct": 44.655818857601126
+      },
+      {
+        "week": "2026-10-05/2026-10-11",
+        "lift_pct": 28.772761956366665
+      },
+      {
+        "week": "2026-10-12/2026-10-18",
+        "lift_pct": 6.604918491904721
+      },
+      {
+        "week": "2026-10-19/2026-10-25",
+        "lift_pct": 16.554119989070593
+      },
+      {
+        "week": "2026-10-26/2026-11-01",
+        "lift_pct": 12.580684080352288
+      },
+      {
+        "week": "2026-11-02/2026-11-08",
+        "lift_pct": 7.057531901669356
+      },
+      {
+        "week": "2026-11-09/2026-11-15",
+        "lift_pct": 9.113286792887255
+      },
+      {
+        "week": "2026-11-16/2026-11-22",
+        "lift_pct": -11.233828508323684
+      }
+    ],
+    "lift_slope_pp_per_week": -5.858815512598751,
+    "slope_p_value": 0.0056174560242508486
+  },
+  "bonus_daytime_crossover": {
+    "night_users": 5697,
+    "customers_without_night_orders": 20448,
+    "day_orders_per_night_user": 1.0452869931542916,
+    "day_orders_per_customer_without_night_orders": 1.8164123630672926,
+    "difference_night_minus_no_night": -0.771125369913001,
+    "difference_95ci": [
+      -0.8057609005357405,
+      -0.7359294187761286
+    ],
+    "night_users_with_any_day_order_pct": 56.53852905037739,
+    "customers_without_night_orders_with_any_day_order_pct": 100.0,
+    "welch_p": 0.0
+  },
+  "bonus_forecast": {
+    "model": "linear trend over 8 weekly night-order totals; 95% prediction interval",
+    "slope_orders_per_week": -19.654761904761905,
+    "trend_p_value": 0.013812580537660605,
+    "forecast": [
+      {
+        "forecast_week_ahead": 1,
+        "predicted_night_orders": 1007.6785714285716,
+        "prediction_lower_95": 892.7927581882655,
+        "prediction_upper_95": 1122.5643846688777
+      },
+      {
+        "forecast_week_ahead": 2,
+        "predicted_night_orders": 988.0238095238096,
+        "prediction_lower_95": 864.9217361591238,
+        "prediction_upper_95": 1111.1258828884954
+      },
+      {
+        "forecast_week_ahead": 3,
+        "predicted_night_orders": 968.3690476190477,
+        "prediction_lower_95": 836.079346863312,
+        "prediction_upper_95": 1100.6587483747835
+      },
+      {
+        "forecast_week_ahead": 4,
+        "predicted_night_orders": 948.7142857142858,
+        "prediction_lower_95": 806.4536676151108,
+        "prediction_upper_95": 1090.9749038134607
+      }
+    ]
+  }
+}
